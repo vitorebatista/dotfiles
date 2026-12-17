@@ -27,7 +27,7 @@ Personal development environment configuration for **Ubuntu/Regolith** and **mac
 - **.editorconfig** for cross-editor consistency
 
 ### AeroSpace (macOS only)
-- Tiling window manager config (i3-like), running the [vitorebatista/AeroSpace](https://github.com/vitorebatista/AeroSpace) fork
+- Tiling window manager config (i3-like), running the [AeroSpace-edge](https://github.com/vitorebatista/AeroSpace-edge) fork (`brew install --cask vitorebatista/tap/aerospace-edge`; app `AeroSpace-edge.app`, CLI `aerospace-edge`, socket `/tmp/vitorebatista.aerospace-edge-$USER.sock`)
 - Window rules match by `app-name-regex-substring` (Slack → S, VS Code → C, Chrome → 9, Brave → 1, WhatsApp → W, Spotify/Music → M; Finder/QuickTime float)
 - JankyBorders on startup; SketchyBar updates are fully event-driven (no exec callbacks in the config)
 - **`alt-\`` / `alt-shift-\`` cycle windows within the focused workspace** (`bin/aerospace-cycle`). Cmd+Tab only reaches apps, so it never finds a second window of the same app, and `focus dfs-next` ignores `--boundaries workspace` and walks onto other workspaces.

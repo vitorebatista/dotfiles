@@ -34,11 +34,6 @@ done
 DOTFILES_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "[4/8] Installing window management + status bar (macOS)..."
-# AeroSpace itself is the vitorebatista fork (its socket-protocol handshake is what
-# the sketchybar event provider needs) — install the latest release manually:
-#   gh release download --repo vitorebatista/AeroSpace --pattern '*.zip'
-# then move AeroSpace.app to /Applications, put bin/aerospace on PATH, and grant
-# Accessibility permission (re-grant after every upgrade: builds are ad-hoc signed).
 brew install lua luarocks ical-buddy fastfetch \
   FelixKratz/formulae/sketchybar FelixKratz/formulae/borders
 brew install --cask font-sketchybar-app-font 2>/dev/null || true
@@ -55,25 +50,10 @@ fi
 luarocks install luasocket 2>/dev/null || true
 luarocks install dkjson 2>/dev/null || true
 
-# AeroSpace: the vitorebatista fork. Its socket-protocol handshake is what the
-# sketchybar aerospace_events provider (and other third-party clients) need.
-if [ ! -d /Applications/AeroSpace.app ]; then
-  TMP_AERO="$(mktemp -d)"
-  if gh release download --repo vitorebatista/AeroSpace --pattern '*.zip' --dir "$TMP_AERO" 2>/dev/null; then
-    (cd "$TMP_AERO" && unzip -q ./*.zip)
-    AERO_DIR="$(find "$TMP_AERO" -maxdepth 2 -type d -name 'AeroSpace-v*' | head -1)"
-    if [ -n "$AERO_DIR" ]; then
-      cp -R "$AERO_DIR/AeroSpace.app" /Applications/
-      cp "$AERO_DIR/bin/aerospace" /opt/homebrew/bin/aerospace
-      echo "  AeroSpace installed — grant Accessibility permission, then launch it."
-      echo "  (Builds are ad-hoc signed: re-grant after every upgrade.)"
-    fi
-  else
-    echo "  Skipped AeroSpace (needs 'gh auth login'). Install manually:"
-    echo "    gh release download --repo vitorebatista/AeroSpace --pattern '*.zip'"
-  fi
-  rm -rf "$TMP_AERO"
-fi
+# AeroSpace: the vitorebatista fork (AeroSpace-edge.app, CLI aerospace-edge).
+# Its socket-protocol handshake is what the sketchybar aerospace_events provider
+# needs. Signed with a stable certificate, so Accessibility survives upgrades.
+brew install --cask vitorebatista/tap/aerospace-edge 2>/dev/null || true
 
 # aerospace-swipe: three-finger workspace switching.
 # Upstream sets signal(SIGCHLD, SIG_IGN), which breaks pclose() in its CLI

@@ -12,7 +12,7 @@ set -uo pipefail
 
 # Homebrew first: a stale /usr/local/bin/aerospace cannot speak the app's
 # socket protocol and every query dies as "Socket is not connected".
-A=/opt/homebrew/bin/aerospace
+A=/opt/homebrew/bin/aerospace-edge
 [ -x "$A" ] || A="$(command -v aerospace)" || exit 0
 
 # bash 3.2 (what macOS ships) has no mapfile

@@ -62,6 +62,14 @@ default-root-container-orientation = 'auto'
 # Possible values: (qwerty|dvorak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
 key-mapping.preset = 'qwerty'
+enable-normalization-binary-tree = true
+new-window-prevent-flicker = true
+focused-window-border = true
+focused-window-border-color = '0xff717ebb'
+focused-window-border-width = 2
+auto-reload-config = true
+config-version = 2
+automatically-unhide-macos-hidden-apps = true
 
 # Gaps between windows (inner-*) and between monitor edges (outer-*).
 # Possible values:
