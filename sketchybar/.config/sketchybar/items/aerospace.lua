@@ -34,7 +34,7 @@ local last_layout_save = 0
 local save_pending     = false
 
 local function saveLayoutNow()
-    sbar.exec("/opt/homebrew/bin/aerospace list-windows --all --format '%{workspace}' | sort -u | wc -l", function(out)
+    sbar.exec("/opt/homebrew/bin/aerospace-edge list-windows --all --format '%{workspace}' | sort -u | wc -l", function(out)
         local distinct = tonumber(tostring(out):match("%d+")) or 0
         -- A single distinct workspace is what AeroSpace looks like right after a
         -- restart; saving that would destroy the snapshot we restore from.
@@ -43,7 +43,7 @@ local function saveLayoutNow()
         layout.save(AUTO_LAYOUT)
         -- Remember the focused workspace too: AeroSpace picks its own on
         -- startup, which would otherwise flip the active profile.
-        sbar.exec("/opt/homebrew/bin/aerospace list-workspaces --focused > "
+        sbar.exec("/opt/homebrew/bin/aerospace-edge list-workspaces --focused > "
             .. FOCUS_FILE .. " 2>/dev/null", function() end)
     end)
 end
@@ -896,7 +896,7 @@ end
 -- Refresh the non-empty workspace set (one cheap shell call), then sync.
 -- Async: never blocks the config process, which is what a locked screen exposes.
 local function syncWorkspaceList()
-    sbar.exec("/opt/homebrew/bin/aerospace list-workspaces --monitor all --empty no 2>/dev/null", function(out)
+    sbar.exec("/opt/homebrew/bin/aerospace-edge list-workspaces --monitor all --empty no 2>/dev/null", function(out)
         local set = {}
         for name in tostring(out or ""):gmatch("[^\r\n]+") do
             set[(name:gsub("^%s+", ""):gsub("%s+$", ""))] = true

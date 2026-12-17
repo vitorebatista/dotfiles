@@ -19,7 +19,7 @@
 set -uo pipefail
 
 GRACE=2
-A=/opt/homebrew/bin/aerospace          # stale /usr/local/bin copy can't speak the socket
+A=/opt/homebrew/bin/aerospace-edge          # stale /usr/local/bin copy can't speak the socket
 BOUNCE="/tmp/aerospace-guard-bounce-$(id -u)"
 
 PREV="${AEROSPACE_PREV_WORKSPACE:-}"

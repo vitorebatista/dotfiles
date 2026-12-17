@@ -8,7 +8,7 @@ local unix                 = require("socket.unix")
 local json                 = require("dkjson")
 
 local DEFAULT              = {
-	SOCK_FMT         = "/tmp/bobko.aerospace-%s.sock",
+	SOCK_FMT         = "/tmp/vitorebatista.aerospace-edge-%s.sock",
 	TIMEOUT          = 5,
 	RETRIES          = 50,
 	RETRY_DELAY      = 0.1,

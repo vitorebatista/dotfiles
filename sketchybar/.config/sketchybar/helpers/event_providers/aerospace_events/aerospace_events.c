@@ -55,7 +55,7 @@ int main(void) {
     char sock_path[256];
     const char* user = getenv("USER");
     if (!user) user = "unknown";
-    snprintf(sock_path, sizeof(sock_path), "/tmp/bobko.aerospace-%s.sock", user);
+    snprintf(sock_path, sizeof(sock_path), "/tmp/vitorebatista.aerospace-edge-%s.sock", user);
 
     int fd = -1;
     for (int i = 0; i < 50 && fd < 0; i++) {
